@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ડૉ. બી.આર. આંબેડકર | ગ્લોબલ કોમ્યુનિટી પોર્ટલ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f0f4f8;
+        }
+
+        .primary-blue { background-color: #003399; }
+        .text-primary-blue { color: #003399; }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(0, 40, 120, 0.95), rgba(0, 20, 60, 0.8)), 
+                        url('https://images.unsplash.com/photo-1599939339720-172c54c7f5f0?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .event-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 5px solid #003399;
+        }
+
+        .event-card:hover {
+            transform: translateX(10px);
+            background-color: #f8fafc;
+            border-left: 5px solid #fbbf24;
+        }
+
+        .chakra-rotate {
+            animation: spin 40s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .community-gradient {
+            background: linear-gradient(45deg, #003399, #1e40af);
+        }
+
+        /* Countdown Style */
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Header / Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 text-white bg-transparent">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <i class="fas fa-dharmachakra text-3xl text-yellow-400 chakra-rotate"></i>
+                <span class="text-xl font-bold tracking-wider">આંબેડકર પોર્ટલ</span>
+            </div>
+            <div class="hidden lg:flex space-x-8 font-semibold">
+                <a href="#home" class="hover:text-yellow-400 transition-colors">હોમ</a>
+                <a href="#events" class="hover:text-yellow-400 transition-colors">કાર્યક્રમો</a>
+                <a href="#community" class="hover:text-yellow-400 transition-colors">સમુદાય</a>
+                <a href="#library" class="hover:text-yellow-400 transition-colors">પુસ્તકાલય</a>
+            </div>
+            <a href="#join" class="bg-yellow-500 text-blue-900 px-6 py-2 rounded-full font-bold hover:bg-white transition-all shadow-lg">
+                જોડાઓ
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Countdown -->
+    <header id="home" class="relative min-h-screen flex items-center hero-bg overflow-hidden pt-20">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="reveal">
+                    <h2 class="text-yellow-400 font-bold tracking-widest uppercase mb-4">વિશ્વ રત્ન શ્રદ્ધાંજલિ</h2>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                        ડૉ. બી.આર. <br> <span class="text-blue-400">આંબેડકર</span>
+                    </h1>
+                    <p class="text-xl text-blue-100 mb-8 max-w-lg">
+                        શિક્ષણ, સમાનતા અને સ્વાભિમાનના પ્રતીક. આવો, આપણે તેમના વિચારોને ઘરે-ઘરે પહોંચાડીએ અને એક મજબૂત સમુદાય બનાવીએ.
+                    </p>
+                    
+                    <!-- Countdown to April 14 -->
+                    <div class="mb-10">
+                        <p class="text-white text-sm font-bold mb-3 uppercase tracking-widest">આગામી જન્મ જયંતિ આડે બાકી દિવસો:</p>
+                        <div class="flex space-x-4">
+                            <div class="countdown-box p-4 rounded-xl text-center w-20">
+                                <span id="days" class="text-2xl font-bold text-yellow-400">00</span>
+                                <p class="text-[10px] text-white uppercase">દિવસ</p>
+                            </div>
+                            <div class="countdown-box p-4 rounded-xl text-center w-20">
+                                <span id="hours" class="text-2xl font-bold text-yellow-400">00</span>
+                                <p class="text-[10px] text-white uppercase">કલાક</p>
+                            </div>
+                            <div class="countdown-box p-4 rounded-xl text-center w-20">
+                                <span id="mins" class="text-2xl font-bold text-yellow-400">00</span>
+                                <p class="text-[10px] text-white uppercase">મિનિટ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button onclick="location.href='#join'" class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-700 transition-all shadow-xl">મિશનમાં જોડાઓ</button>
+                        <button onclick="location.href='#events'" class="border border-white/30 text-white px-8 py-4 rounded-xl font-bold hover:bg-white/10 transition-all">કાર્યક્રમો જુઓ</button>
+                    </div>
+                </div>
+                <div class="hidden lg:block reveal">
+                    <!-- Prominent Image of Babasaheb (Illustration/Statue representation) -->
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-blue-500/20 rounded-full blur-3xl animate-pulse"></div>
+                        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&q=80&w=800" 
+                             alt="Babasaheb Ambedkar" class="relative z-10 rounded-3xl shadow-2xl border-4 border-white/10 transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Upcoming Events & Meetings Section -->
+    <section id="events" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="max-w-xl">
+                    <h2 class="text-4xl font-bold text-gray-900 mb-4">આગામી કાર્યક્રમો અને સભાઓ</h2>
+                    <p class="text-gray-500">તમારા નજીકના શહેરમાં યોજાનારા સામાજિક અને શૈક્ષણિક કાર્યક્રમોની વિગત અહિં જુઓ.</p>
+                </div>
+                <button class="mt-6 md:mt-0 text-blue-600 font-bold flex items-center gap-2 hover:gap-4 transition-all">
+                    બધા કાર્યક્રમો જુઓ <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Event 1 -->
+                <div class="event-card bg-gray-50 p-8 rounded-2xl flex gap-6 reveal">
+                    <div class="text-center bg-blue-900 text-white p-4 rounded-xl h-fit">
+                        <span class="block text-2xl font-bold">14</span>
+                        <span class="text-xs uppercase">એપ્રિલ</span>
+                    </div>
+                    <div>
+                        <span class="text-blue-600 font-bold text-sm uppercase">વાર્ષિક મહોત્સવ</span>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-1 mb-3">૧૩૪મી આંબેડકર જન્મ જયંતિ મહોત્સવ</h3>
+                        <p class="text-gray-600 text-sm mb-4"><i class="fas fa-map-marker-alt mr-2"></i> સેન્ટ્રલ પાર્ક ગ્રાઉન્ડ, અમદાવાદ</p>
+                        <button class="text-sm font-bold bg-white border border-gray-200 px-4 py-2 rounded-lg hover:bg-blue-900 hover:text-white transition-all">રજીસ્ટ્રેશન કરો</button>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="event-card bg-gray-50 p-8 rounded-2xl flex gap-6 reveal" style="transition-delay: 100ms;">
+                    <div class="text-center bg-blue-900 text-white p-4 rounded-xl h-fit">
+                        <span class="block text-2xl font-bold">25</span>
+                        <span class="text-xs uppercase">મે</span>
+                    </div>
+                    <div>
+                        <span class="text-blue-600 font-bold text-sm uppercase">સેમિનાર</span>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-1 mb-3">શિક્ષણ અને રોજગારી માર્ગદર્શન શિબિર</h3>
+                        <p class="text-gray-600 text-sm mb-4"><i class="fas fa-video mr-2"></i> ઓનલાઇન (Zoom Meeting)</p>
+                        <button class="text-sm font-bold bg-white border border-gray-200 px-4 py-2 rounded-lg hover:bg-blue-900 hover:text-white transition-all">લિંક મેળવો</button>
+                    </div>
+                </div>
+
+                <!-- Event 3 -->
+                <div class="event-card bg-gray-50 p-8 rounded-2xl flex gap-6 reveal" style="transition-delay: 200ms;">
+                    <div class="text-center bg-blue-900 text-white p-4 rounded-xl h-fit">
+                        <span class="block text-2xl font-bold">06</span>
+                        <span class="text-xs uppercase">ડિસે</span>
+                    </div>
+                    <div>
+                        <span class="text-blue-600 font-bold text-sm uppercase">શ્રદ્ધાંજલિ સભા</span>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-1 mb-3">મહાપરિનિર્વાણ દિવસ - મૌન વંદના</h3>
+                        <p class="text-gray-600 text-sm mb-4"><i class="fas fa-map-marker-alt mr-2"></i> આંબેડકર ભવન, રાજકોટ</p>
+                        <button class="text-sm font-bold bg-white border border-gray-200 px-4 py-2 rounded-lg hover:bg-blue-900 hover:text-white transition-all">સહભાગી બનો</button>
+                    </div>
+                </div>
+
+                <!-- Event 4 (Meeting) -->
+                <div class="event-card bg-gray-50 p-8 rounded-2xl flex gap-6 reveal" style="transition-delay: 300ms;">
+                    <div class="text-center bg-blue-900 text-white p-4 rounded-xl h-fit">
+                        <span class="block text-2xl font-bold">દર રવિ</span>
+                    </div>
+                    <div>
+                        <span class="text-blue-600 font-bold text-sm uppercase">સાપ્તાહિક બેઠક</span>
+                        <h3 class="text-2xl font-bold text-gray-900 mt-1 mb-3">વિચાર ગોષ્ઠી અને સામાજિક ચર્ચા</h3>
+                        <p class="text-gray-600 text-sm mb-4"><i class="fas fa-clock mr-2"></i> સાંજે ૫:૦૦ વાગ્યે</p>
+                        <button class="text-sm font-bold bg-white border border-gray-200 px-4 py-2 rounded-lg hover:bg-blue-900 hover:text-white transition-all">સ્થાન જાણો</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Community Section -->
+    <section id="join" class="py-24 community-gradient text-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8">એક વિશાળ સમુદાયનો ભાગ બનો</h2>
+                <p class="text-xl text-blue-100 mb-12">
+                    વિશ્વભરના લાખો લોકો સાથે જોડાઓ જેઓ બાબાસાહેબના 'શિક્ષિત બનો, સંગઠિત બનો' ના મંત્ર પર ચાલી રહ્યા છે. 
+                    અહીં જોડાવાથી તમને મફત શિક્ષણ સામગ્રી અને સામાજિક મદદ મળશે.
+                </p>
+                <form class="bg-white/10 p-2 rounded-2xl flex flex-col md:flex-row gap-4 backdrop-blur-md border border-white/20">
+                    <input type="text" placeholder="તમારું નામ" class="bg-transparent border-none px-6 py-4 text-white placeholder-white/60 focus:outline-none w-full">
+                    <input type="email" placeholder="ઈમેલ એડ્રેસ" class="bg-transparent border-none px-6 py-4 text-white placeholder-white/60 focus:outline-none w-full border-t md:border-t-0 md:border-l border-white/20">
+                    <button class="bg-yellow-500 text-blue-900 px-10 py-4 rounded-xl font-bold hover:bg-white transition-all whitespace-nowrap shadow-xl">હમણાં જોડાઓ</button>
+                </form>
+                <div class="mt-12 flex justify-center items-center gap-8">
+                    <div class="text-center">
+                        <span class="block text-3xl font-bold">૫૦,૦૦૦+</span>
+                        <p class="text-sm text-blue-200">સક્રિય સભ્યો</p>
+                    </div>
+                    <div class="w-px h-10 bg-white/20"></div>
+                    <div class="text-center">
+                        <span class="block text-3xl font-bold">૨૦૦+</span>
+                        <p class="text-sm text-blue-200">સ્થાનિક શાખાઓ</p>
+                    </div>
+                    <div class="w-px h-10 bg-white/20"></div>
+                    <div class="text-center">
+                        <span class="block text-3xl font-bold">૧૦૦૦+</span>
+                        <p class="text-sm text-blue-200">સ્વયંસેવકો</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Library & Resources -->
+    <section id="library" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">ડિજિટલ પુસ્તકાલય</h2>
+                <p class="text-gray-500">બાબાસાહેબના લખાણો અને ભાષણો હવે તમારા મોબાઇલમાં.</p>
+                <div class="w-20 h-1 bg-blue-600 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Resource 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all reveal">
+                    <div class="w-14 h-14 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">ભારતનું સંવિધાન (ગુજરાતી)</h4>
+                    <p class="text-gray-500 text-sm mb-6">ભારતના બંધારણની સંપૂર્ણ નકલ હવે ગુજરાતી ભાષામાં ડાઉનલોડ કરો.</p>
+                    <a href="#" class="inline-flex items-center text-blue-600 font-bold hover:gap-2 transition-all">
+                        ડાઉનલોડ કરો <i class="fas fa-download ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Resource 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-headphones"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">ઐતિહાસિક ભાષણો (ઓડિયો)</h4>
+                    <p class="text-gray-500 text-sm mb-6">બાબાસાહેબના સંસદ અને જાહેર સભાઓમાં આપેલા અમર પ્રવચનો સાંભળો.</p>
+                    <a href="#" class="inline-flex items-center text-blue-600 font-bold hover:gap-2 transition-all">
+                        સાંભળો <i class="fas fa-play ml-2"></i>
+                    </a>
+                </div>
+
+                <!-- Resource 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-all reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-yellow-100 text-yellow-600 rounded-2xl flex items-center justify-center mb-6 text-2xl">
+                        <i class="fas fa-feather-alt"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4">નિબંધો અને લેખો</h4>
+                    <p class="text-gray-500 text-sm mb-6">અર્થશાસ્ત્ર અને સામાજિક ન્યાય પર તેમના દ્વારા લખાયેલા મુખ્ય લેખો.</p>
+                    <a href="#" class="inline-flex items-center text-blue-600 font-bold hover:gap-2 transition-all">
+                        વાંચો <i class="fas fa-book-open ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Gallery -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-12 text-center reveal">ઐતિહાસિક પળો અને યાદો</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="reveal overflow-hidden rounded-2xl h-64">
+                    <img src="https://images.unsplash.com/photo-1599939339720-172c54c7f5f0?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Ambedkar 1">
+                </div>
+                <div class="reveal overflow-hidden rounded-2xl h-64" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1571679659147-3cc404c286dc?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Ambedkar 2">
+                </div>
+                <div class="reveal overflow-hidden rounded-2xl h-64" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1610018556010-6a11691bc905?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Ambedkar 3">
+                </div>
+                <div class="reveal overflow-hidden rounded-2xl h-64" style="transition-delay: 300ms;">
+                    <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover hover:scale-110 transition-transform duration-500" alt="Ambedkar 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950 text-white pt-24 pb-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <i class="fas fa-dharmachakra text-yellow-400 text-3xl"></i>
+                        <span class="text-2xl font-bold">ડૉ. બાબાસાહેબ આંબેડકર પોર્ટલ</span>
+                    </div>
+                    <p class="text-blue-200 text-lg mb-8 max-w-md leading-relaxed">
+                        અમારો ઉદ્દેશ્ય બાબાસાહેબના સમાનતા અને ન્યાયના મિશનને ડિજિટલ માધ્યમથી લોકો સુધી પહોંચાડવાનો અને એક જાગૃત સમાજ બનાવવાનો છે.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 rounded-full bg-blue-900 flex items-center justify-center hover:bg-blue-600 transition-all text-xl"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-blue-900 flex items-center justify-center hover:bg-blue-600 transition-all text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-blue-900 flex items-center justify-center hover:bg-blue-600 transition-all text-xl"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-yellow-400 font-bold mb-8 uppercase tracking-widest">ઝડપી લિંક્સ</h5>
+                    <ul class="space-y-4 text-blue-100">
+                        <li><a href="#events" class="hover:text-white transition-colors">કાર્યક્રમો</a></li>
+                        <li><a href="#join" class="hover:text-white transition-colors">સમુદાય</a></li>
+                        <li><a href="#library" class="hover:text-white transition-colors">પુસ્તકાલય</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">નિયમો અને શરતો</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-yellow-400 font-bold mb-8 uppercase tracking-widest">સંપર્ક કરો</h5>
+                    <p class="text-blue-200 mb-4 text-sm"><i class="fas fa-envelope mr-2"></i> info@ambedkarportal.org</p>
+                    <p class="text-blue-200 mb-8 text-sm"><i class="fas fa-phone-alt mr-2"></i> +91 98765 43210</p>
+                    <button class="bg-blue-800 text-white w-full py-3 rounded-xl font-bold hover:bg-blue-700 transition-all">સપોર્ટ સેન્ટર</button>
+                </div>
+            </div>
+            <div class="pt-10 border-t border-blue-900 text-center">
+                <p class="text-blue-400 text-sm">"બુદ્ધિનો વિકાસ એ માનવ અસ્તિત્વનું અંતિમ લક્ષ્ય હોવું જોઈએ."</p>
+                <p class="mt-4 text-xs text-blue-500 font-bold">© ૨૦૨૪ આંબેડકર ગ્લોબલ નેટવર્ક | જય ભીમ!</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll behavior
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-blue-950', 'shadow-2xl');
+                nav.classList.remove('bg-transparent');
+            } else {
+                nav.classList.remove('bg-blue-950', 'shadow-2xl');
+                nav.classList.add('bg-transparent');
+            }
+
+            // Scroll reveal
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+        });
+
+        // Simple Countdown Logic to April 14
+        function updateCountdown() {
+            const now = new Date();
+            let currentYear = now.getFullYear();
+            let targetDate = new Date(`April 14, ${currentYear} 00:00:00`);
+            
+            if (now > targetDate) {
+                targetDate = new Date(`April 14, ${currentYear + 1} 00:00:00`);
+            }
+
+            const diff = targetDate - now;
+            
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('mins').innerText = m < 10 ? '0' + m : m;
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Initial reveal trigger
+        window.onload = () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                if (reveal.getBoundingClientRect().top < window.innerHeight) {
+                    reveal.classList.add('active');
+                }
+            });
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ડો. બાબાસાહેબ આંબેડકર | આધુનિક ભારતના શિલ્પી</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts: Noto Sans Gujarati for better rendering -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Gujarati', 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #f0f4f8;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(rgba(0, 51, 153, 0.9), rgba(30, 64, 175, 0.8)), 
+                        url('https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .blue-card {
+            transition: all 0.4s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        .blue-card:hover {
+            transform: translateY(-12px);
+            border-bottom: 4px solid #fbbf24;
+            box-shadow: 0 25px 50px -12px rgba(0, 51, 153, 0.25);
+        }
+
+        .chakra-spin {
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            color: #1e3a8a;
+        }
+
+        .gallery-img {
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 text-white">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg">
+                    <i class="fas fa-dharmachakra text-blue-800 text-2xl chakra-spin"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tighter">આંબેડકર વારસો</span>
+            </div>
+            <div class="hidden lg:flex space-x-8">
+                <a href="#home" class="hover:text-yellow-400 transition-colors font-medium">હોમ</a>
+                <a href="#about" class="hover:text-yellow-400 transition-colors font-medium">પરિચય</a>
+                <a href="#events" class="hover:text-yellow-400 transition-colors font-medium">મુખ્ય ઘટનાઓ</a>
+                <a href="#gallery" class="hover:text-yellow-400 transition-colors font-medium">ગેલેરી</a>
+                <a href="#quotes" class="hover:text-yellow-400 transition-colors font-medium">વિચારો</a>
+            </div>
+            <button class="lg:hidden text-2xl" id="menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative min-h-screen flex items-center hero-gradient overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-4xl">
+                <h2 class="text-blue-300 font-bold tracking-widest uppercase mb-4 animate-bounce">ભારતીય બંધારણના જનક</h2>
+                <h1 class="text-5xl md:text-8xl font-bold text-white mb-6 leading-tight">
+                    ભારત રત્ન <br> <span class="text-yellow-400">ડો. બાબાસાહેબ આંબેડકર</span>
+                </h1>
+                <p class="text-xl text-gray-200 mb-10 leading-relaxed max-w-2xl border-l-4 border-yellow-400 pl-6">
+                    "શિક્ષિત બનો, સંગઠિત બનો અને સંઘર્ષ કરો." - એક એવા મહાપુરુષ જેમણે કરોડો વંચિતોને માનવીય અધિકારો અપાવ્યા.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                    <a href="#about" class="bg-yellow-500 hover:bg-yellow-600 text-blue-900 px-10 py-4 rounded-full font-bold transition-all transform hover:scale-105 text-center shadow-xl">વધુ જાણો</a>
+                    <a href="#events" class="border-2 border-white hover:bg-white hover:text-blue-900 text-white px-10 py-4 rounded-full font-bold transition-all text-center">જીવન પ્રવાસ</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Stat Grid -->
+    <section class="py-16 bg-white shadow-2xl relative -mt-16 mx-4 md:mx-20 rounded-3xl z-20">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div class="text-center group">
+                <i class="fas fa-university text-blue-600 text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                <div class="text-4xl font-bold text-blue-900">૩૨+</div>
+                <div class="text-gray-500 font-medium">ડિગ્રીઓ</div>
+            </div>
+            <div class="text-center border-l border-gray-100 group">
+                <i class="fas fa-language text-blue-600 text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                <div class="text-4xl font-bold text-blue-900">૯+</div>
+                <div class="text-gray-500 font-medium">ભાષાઓનું જ્ઞાન</div>
+            </div>
+            <div class="text-center border-l border-gray-100 group">
+                <i class="fas fa-book text-blue-600 text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                <div class="text-4xl font-bold text-blue-900">૬૪</div>
+                <div class="text-gray-500 font-medium">વિષયોમાં નિપુણતા</div>
+            </div>
+            <div class="text-center border-l border-gray-100 group">
+                <i class="fas fa-gavel text-blue-600 text-3xl mb-4 group-hover:scale-110 transition-transform"></i>
+                <div class="text-4xl font-bold text-blue-900">૧લા</div>
+                <div class="text-gray-500 font-medium">કાયદા મંત્રી</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-20">
+                <div class="lg:w-1/2 reveal">
+                    <div class="relative group">
+                        <div class="absolute -top-6 -left-6 w-32 h-32 bg-blue-200 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-pulse"></div>
+                        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&q=80&w=800" 
+                             alt="Ambedkar Photo" class="rounded-3xl shadow-2xl relative z-10 w-full object-cover aspect-[4/5] transform group-hover:rotate-1 transition-transform">
+                        <div class="absolute -bottom-10 -right-4 bg-white p-8 rounded-2xl shadow-2xl z-20 border-t-4 border-blue-600">
+                            <p class="text-4xl font-black text-blue-800">૧૪ એપ્રિલ</p>
+                            <p class="text-lg font-bold text-gray-500 uppercase tracking-widest">જન્મ જયંતિ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 reveal">
+                    <h3 class="text-blue-700 font-bold uppercase tracking-widest mb-4">બાબાસાહેબ વિશે</h3>
+                    <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-8 leading-tight">માનવતા અને સમાનતાના મસીહા</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        ડો. ભીમરાવ રામજી આંબેડકર એક મહાન ભારતીય ન્યાયશાસ્ત્રી, અર્થશાસ્ત્રી, રાજનેતા અને સમાજ સુધારક હતા. તેમણે ભારતના બંધારણનું નિર્માણ કરીને દેશને એક નવી દિશા આપી.
+                    </p>
+                    <p class="text-lg text-gray-600 mb-10 leading-relaxed">
+                        અસ્પૃશ્યતા જેવી સામાજિક બદીઓ સામે લડીને તેમણે લાખો દલિતો, પીડિતો અને સ્ત્રીઓને સમાનતાનો હક અપાવ્યો. તેમની વિદ્વતા અને સંઘર્ષ આજે પણ પ્રેરણારૂપ છે.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i class="fas fa-award"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">ભારત રત્ન</h4>
+                                <p class="text-sm text-gray-500">૧૯૯૦ માં સર્વોચ્ચ સન્માન</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-blue-100 p-2 rounded-lg text-blue-600"><i class="fas fa-graduation-cap"></i></div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">વિશ્વ વિખ્યાત વિદ્વાન</h4>
+                                <p class="text-sm text-gray-500">કોલંબિયા અને LSE માં અભ્યાસ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expanded Events Timeline -->
+    <section id="events" class="py-24 bg-blue-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-20 reveal">
+                <h2 class="text-4xl font-bold mb-4">જીવનના મહત્વના સીમાચિહ્નો</h2>
+                <div class="w-24 h-1 bg-yellow-400 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Event 1 -->
+                <div class="blue-card bg-white/10 backdrop-blur-md p-8 rounded-3xl reveal">
+                    <div class="text-yellow-400 text-4xl font-bold mb-4">૧૮૯૧</div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">મહૂમાં જન્મ</h3>
+                    <p class="text-blue-100 text-sm leading-relaxed">મધ્યપ્રદેશના મહૂમાં રામજી માલોજી સકપાલ અને ભીમાબાઈને ત્યાં જન્મ.</p>
+                </div>
+                <!-- Event 2 -->
+                <div class="blue-card bg-white/10 backdrop-blur-md p-8 rounded-3xl reveal" style="transition-delay: 100ms;">
+                    <div class="text-yellow-400 text-4xl font-bold mb-4">૧૯૨૦</div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">મૂકનાયક</h3>
+                    <p class="text-blue-100 text-sm leading-relaxed">મૂંગા લોકોના અવાજ તરીકે 'મૂકનાયક' સાપ્તાહિકની શરૂઆત કરી.</p>
+                </div>
+                <!-- Event 3 -->
+                <div class="blue-card bg-white/10 backdrop-blur-md p-8 rounded-3xl reveal" style="transition-delay: 200ms;">
+                    <div class="text-yellow-400 text-4xl font-bold mb-4">૧૯૨૭</div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">મહાદ સત્યાગ્રહ</h3>
+                    <p class="text-blue-100 text-sm leading-relaxed">જાહેર ચવદાર તળાવમાંથી પાણી પીવાના હક માટે ઐતિહાસિક લડત.</p>
+                </div>
+                <!-- Event 4 -->
+                <div class="blue-card bg-white/10 backdrop-blur-md p-8 rounded-3xl reveal" style="transition-delay: 300ms;">
+                    <div class="text-yellow-400 text-4xl font-bold mb-4">૧૯૪૭</div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">બંધારણ સભા</h3>
+                    <p class="text-blue-100 text-sm leading-relaxed">બંધારણની મુસદ્દા સમિતિના અધ્યક્ષ તરીકે નિમણૂક અને રાષ્ટ્ર નિર્માણ.</p>
+                </div>
+                <!-- Event 5 -->
+                <div class="blue-card bg-white/10 backdrop-blur-md p-8 rounded-3xl reveal" style="transition-delay: 400ms;">
+                    <div class="text-yellow-400 text-4xl font-bold mb-4">૧૯૫૬</div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">બૌદ્ધ ધર્મ સ્વીકાર</h3>
+                    <p class="text-blue-100 text-sm leading-relaxed">નાગપુરની દીક્ષાભૂમિ ખાતે લાખો અનુયાયીઓ સાથે ધર્મ પરિવર્તન.</p>
+                </div>
+                <!-- Event 6 -->
+                <div class="blue-card bg-white/10 backdrop-blur-md p-8 rounded-3xl reveal" style="transition-delay: 500ms;">
+                    <div class="text-yellow-400 text-4xl font-bold mb-4">૧૯૫૬</div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">મહાપરિનિર્વાણ</h3>
+                    <p class="text-blue-100 text-sm leading-relaxed">૬ ડિસેમ્બરના રોજ દિલ્હી ખાતે દેહત્યાગ, આખું રાષ્ટ્ર શોકમગ્ન થયું.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">ફોટો ગેલેરી</h2>
+                <p class="text-gray-500">બાબાસાહેબના જીવનની અમર ક્ષણો</p>
+                <div class="w-24 h-1 bg-blue-600 mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="overflow-hidden rounded-2xl shadow-lg reveal">
+                    <img src="https://images.unsplash.com/photo-1599939339720-172c54c7f5f0?auto=format&fit=crop&q=80&w=600" class="gallery-img w-full h-64 object-cover" alt="Image 1">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-lg reveal" style="transition-delay: 100ms;">
+                    <img src="https://images.unsplash.com/photo-1571679659147-3cc404c286dc?auto=format&fit=crop&q=80&w=600" class="gallery-img w-full h-64 object-cover" alt="Image 2">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-lg reveal" style="transition-delay: 200ms;">
+                    <img src="https://images.unsplash.com/photo-1610018556010-6a11691bc905?auto=format&fit=crop&q=80&w=600" class="gallery-img w-full h-64 object-cover" alt="Image 3">
+                </div>
+                <div class="overflow-hidden rounded-2xl shadow-lg reveal" style="transition-delay: 300ms;">
+                    <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&q=80&w=600" class="gallery-img w-full h-64 object-cover" alt="Image 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quotes Section -->
+    <section id="quotes" class="py-24 bg-blue-50 relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center reveal">
+            <i class="fas fa-quote-left text-blue-100 text-9xl absolute top-0 left-1/2 -translate-x-1/2 opacity-50"></i>
+            <div class="relative z-10 max-w-4xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-bold text-blue-900 mb-10 italic leading-snug" id="quote-text">
+                    "બુદ્ધિનો વિકાસ એ માનવ અસ્તિત્વનું અંતિમ લક્ષ્ય હોવું જોઈએ."
+                </h2>
+                <div class="flex items-center justify-center space-x-6 mb-12">
+                    <div class="w-16 h-1 bg-yellow-500 rounded"></div>
+                    <p class="font-bold text-gray-500 tracking-widest uppercase">સુવિચારો</p>
+                    <div class="w-16 h-1 bg-yellow-500 rounded"></div>
+                </div>
+                
+                <button onclick="newQuote()" class="bg-blue-800 hover:bg-blue-700 text-white px-8 py-3 rounded-xl shadow-lg transition-all flex items-center mx-auto space-x-3 group">
+                    <span>બીજો વિચાર જુઓ</span>
+                    <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-950 text-white pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <i class="fas fa-dharmachakra text-yellow-400 text-3xl"></i>
+                        <h4 class="text-3xl font-bold">ડો. બી.આર. આંબેડકર</h4>
+                    </div>
+                    <p class="text-blue-200 text-lg leading-relaxed max-w-md mb-8">
+                        આ વેબસાઇટ તે મહાન આત્માને સમર્પિત છે જેમણે ભારતને ન્યાય, સ્વતંત્રતા અને સમાનતાના તાંતણે બાંધ્યું. જય ભીમ!
+                    </p>
+                    <div class="flex space-x-5">
+                        <a href="#" class="w-12 h-12 rounded-xl bg-blue-900 flex items-center justify-center hover:bg-blue-600 transition-all shadow-lg"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-12 h-12 rounded-xl bg-blue-900 flex items-center justify-center hover:bg-blue-600 transition-all shadow-lg"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-12 h-12 rounded-xl bg-blue-900 flex items-center justify-center hover:bg-blue-600 transition-all shadow-lg"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-8 uppercase text-sm tracking-widest text-yellow-400">મહત્વની લિંક્સ</h5>
+                    <ul class="space-y-4 text-blue-100">
+                        <li><a href="#home" class="hover:text-yellow-400 transition-colors">મુખ્ય પૃષ્ઠ</a></li>
+                        <li><a href="#about" class="hover:text-yellow-400 transition-colors">જીવન પરિચય</a></li>
+                        <li><a href="#events" class="hover:text-yellow-400 transition-colors">સમયરેખા</a></li>
+                        <li><a href="#gallery" class="hover:text-yellow-400 transition-colors">ફોટોઝ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-8 uppercase text-sm tracking-widest text-yellow-400">સંપર્ક અને માહિતી</h5>
+                    <p class="text-blue-200 text-sm mb-4">વધુ સાહિત્ય માટે અમારી ઈ-લાઈબ્રેરીની મુલાકાત લો.</p>
+                    <button class="bg-blue-700 hover:bg-blue-600 w-full py-3 rounded-lg font-bold transition-all">ન્યૂઝલેટર સબ્સ્ક્રાઇબ કરો</button>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-blue-900 text-center text-blue-400 text-sm">
+                <p>&copy; ૨૦૨૪ આંબેડકર લેગસી પ્રોજેક્ટ. ભારતના સંવિધાનને સમર્પિત.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scroll Reveal
+        window.addEventListener('scroll', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
+                }
+            });
+
+            // Navbar Scrolled State
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 80) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Quotes Data in Gujarati
+        const gujaratiQuotes = [
+            "બુદ્ધિનો વિકાસ એ માનવ અસ્તિત્વનું અંતિમ લક્ષ્ય હોવું જોઈએ.",
+            "હું એવા ધર્મને માનું છું જે સ્વતંત્રતા, સમાનતા અને બંધુત્વ શીખવે છે.",
+            "શિક્ષણ એ સિંહણનું દૂધ છે, જે પીશે તે ગર્જના કરશે.",
+            "બંધારણ ગમે તેટલું સારું હોય, જો તેને ચલાવનારા ખરાબ હશે તો તે ખરાબ સાબિત થશે.",
+            "જે સમાજ પોતાનો ઇતિહાસ ભૂલી જાય છે, તે ક્યારેય ઇતિહાસ રચી શકતો નથી.",
+            "સ્ત્રીઓની પ્રગતિ પરથી હું તે સમાજની પ્રગતિ માપું છું."
+        ];
+
+        function newQuote() {
+            const qText = document.getElementById('quote-text');
+            const randomQuote = gujaratiQuotes[Math.floor(Math.random() * gujaratiQuotes.length)];
+            
+            qText.style.opacity = 0;
+            qText.style.transform = "translateY(10px)";
+            
+            setTimeout(() => {
+                qText.innerText = `"${randomQuote}"`;
+                qText.style.opacity = 1;
+                qText.style.transform = "translateY(0)";
+            }, 400);
+        }
+
+        // Initialize animations on load
+        window.addEventListener('load', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            reveals.forEach(reveal => {
+                if (reveal.getBoundingClientRect().top < window.innerHeight) {
+                    reveal.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
